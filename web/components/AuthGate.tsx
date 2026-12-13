@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { ArrowRight, CheckCircle2, Hand, Lock, Mic, User } from "lucide-react";
-import { BrandLogo } from "./BrandLogo";
 
 export type UserRole = "deaf" | "hearing";
 
@@ -119,10 +118,15 @@ export function AuthGate({
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-4 py-8">
       <div className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-7 shadow-xl sm:p-8 dark:border-slate-800 dark:bg-slate-900">
-        {/* Centered Brand Logo */}
+        {/* Clean Unboxed Brand Wordmark */}
         <div className="flex flex-col items-center text-center">
-          <BrandLogo size="lg" />
-          <h1 className="mt-5 text-xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+          <span
+            translate="no"
+            className="text-4xl font-extrabold tracking-[-0.05em] text-[#1877F2] select-none dark:text-[#3b93ff]"
+          >
+            signbridge
+          </span>
+          <h1 className="mt-3 text-lg font-bold tracking-tight text-slate-700 dark:text-slate-300">
             {initialRoomCode
               ? `Sign in to join ${initialRoomCode}`
               : mode === "signup"

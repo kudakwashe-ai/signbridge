@@ -8,7 +8,9 @@ Run:
 """
 from __future__ import annotations
 
+import asyncio
 import json
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -24,19 +26,24 @@ BASE_DIR = Path(__file__).resolve().parent
 FRAMES = 32
 FEATS = 2 * 21 * 3 + 2 * 21 * 3 + 7 * 2  # 266
 
-START_FRAMES = 3
-END_FRAMES = 8
-MIN_SEGMENT_FRAMES = 8
-MAX_SEGMENT_FRAMES = 60  # ~4 seconds at ~15 fps
+START_FRAMES = 2
+END_FRAMES = 4
+MIN_SEGMENT_FRAMES = 4
+MAX_SEGMENT_FRAMES = 45  # ~4 seconds at ~10-12 fps
 
 # Load labels
 labels_path = BASE_DIR / "labels.json"
 GLOSSES: list[str] = json.loads(labels_path.read_text(encoding="utf-8"))
 
+# Serialize all MediaPipe C++ calls (MediaPipe graphs are not re-entrant across concurrent connections)
+cv_lock = threading.Lock()
+
 # Load ONNX model
 onnx_path = BASE_DIR / "bisindo.onnx"
+sess_opts = ort.SessionOptions()
+sess_opts.intra_op_num_threads = 2
 ort_session = ort.InferenceSession(
-    str(onnx_path), providers=["CPUExecutionProvider"]
+    str(onnx_path), sess_options=sess_opts, providers=["CPUExecutionProvider"]
 )
 
 # Load MediaPipe Hand + Pose Landmarkers (local .task files)
@@ -119,11 +126,12 @@ def analyze_jpeg(jpeg_bytes: bytes) -> tuple[np.ndarray, bool, int, list[list[li
     if bgr is None:
         return np.zeros(FEATS, np.float32), False, 0, []
 
-    rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+    rgb = np.ascontiguousarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
     mp_img = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
 
-    h_res = hand_landmarker.detect(mp_img)
-    p_res = pose_landmarker.detect(mp_img)
+    with cv_lock:
+        h_res = hand_landmarker.detect(mp_img)
+        p_res = pose_landmarker.detect(mp_img)
 
     hands: list[tuple[str, np.ndarray]] = []
     landmarks_2d: list[list[list[float]]] = []
@@ -134,8 +142,8 @@ def analyze_jpeg(jpeg_bytes: bytes) -> tuple[np.ndarray, bool, int, list[list[li
         side = handed[0].category_name if handed else "Right"
         hands.append((side, pts))
         landmarks_2d.append([[round(q.x, 4), round(q.y, 4)] for q in lm_list])
-        if pts[0, 1] < 0.96:
-            has_raised_hand = True
+        # Any detected hand visible in frame counts as active signing
+        has_raised_hand = True
 
     pose = (
         np.array([[q.x, q.y, q.z] for q in p_res.pose_landmarks[0]], np.float32)
@@ -172,7 +180,13 @@ async def live_recognition(ws: WebSocket) -> None:
     try:
         while True:
             frame_bytes = await ws.receive_bytes()
-            feats, has_raised, hand_count, lm_2d = analyze_jpeg(frame_bytes)
+            try:
+                feats, has_raised, hand_count, lm_2d = await asyncio.to_thread(
+                    analyze_jpeg, frame_bytes
+                )
+            except Exception:
+                await ws.send_json({"state": "idle", "hands": 0, "landmarks": []})
+                continue
 
             if not capturing:
                 if has_raised:
@@ -222,6 +236,7 @@ async def live_recognition(ws: WebSocket) -> None:
 
                     if len(captured) >= MIN_SEGMENT_FRAMES:
                         guesses = predict_top3(captured)
+                        print(f"[BISINDO] {len(captured)} frames -> {guesses}", flush=True)
                         await ws.send_json(
                             {
                                 "state": "result",
