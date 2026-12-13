@@ -1,18 +1,37 @@
 # SignBridge
 
-**Two-way real-time communication between Deaf BISINDO (Indonesian Sign Language) signers and hearing speakers—powered by a custom-trained BISINDO vision model and Google Gemini.**
+**Two-way real-time communication between Deaf, hard-of-hearing, and non-speaking (mute / speech-impaired) BISINDO signers and hearing/speaking users—powered by a custom-trained BISINDO vision model and Google Gemini.**
 
 > **Honest Scope & Safety Notice:** This MVP supports **32 isolated BISINDO words** (one sign at a time, not continuous sign language). It is **not a replacement for a certified BISINDO interpreter**, especially for medical or legal decisions. **SignBridge never invents a sign**—any word without a sign in the 32-word vocabulary is clearly displayed as text.
 
 ---
 
+## App Previews
+
+### 1. Live Two-Way Conversation (Signer View & Hearing Speaker View)
+| Deaf / Non-Speaking Signer View (Sign Avatar + Open Sign Camera) | Hearing / Speaking User View (Large Text + Voice & Chat) |
+| :---: | :---: |
+| ![Live Conversation - Signer View](docs/screenshots/06-live-call-signer.jpg) | ![Live Conversation - Speaker View](docs/screenshots/07-live-call-speaker.jpg) |
+
+### 2. Multi-User Sign Up, People Directory & Instant Call Ringing
+| Sign Up & Role Selection | People Directory & Direct Calling | Incoming Call Ringing |
+| :---: | :---: | :---: |
+| ![SignBridge Sign Up](docs/screenshots/01-signup.png) | ![People on SignBridge](docs/screenshots/02-people-directory.jpg) | ![Incoming Call Modal](docs/screenshots/03-incoming-call.jpg) |
+
+### 3. Direct Chat Rooms (High-Contrast Light & Dark Mode)
+| Light Mode Direct Chat | Dark Mode Direct Chat |
+| :---: | :---: |
+| ![Direct Chat Light Mode](docs/screenshots/05-direct-chat-light.png) | ![Direct Chat Dark Mode](docs/screenshots/04-direct-chat-dark.png) |
+
+---
+
 ## The Problem
 
-Most hearing people—including classmates, university staff, and front-desk personnel—cannot sign, and certified BISINDO interpreters are rarely available on demand. Existing tools are usually one-way (either sign-to-text *or* speech-to-captions), leaving Deaf and hearing people unable to have a natural back-and-forth conversation across campuses, languages, and regions.
+Most hearing and speaking people—including classmates, university staff, and front-desk personnel—cannot sign, and certified BISINDO interpreters are rarely available on demand. People who are **Deaf, hard-of-hearing, or non-speaking (mute / speech-impaired)** face daily barriers in two-way communication. Existing tools are usually one-way (either sign-to-text *or* speech-to-captions), leaving users unable to have a natural back-and-forth conversation across campuses, languages, and regions.
 
 ## What SignBridge Does
 
-SignBridge is a **multi-user two-way video & chat communication platform** where Deaf BISINDO signers and hearing speakers (including English-speaking international peers) create distinct accounts, see who is online, call each other with live ringing, and converse smoothly in real time:
+SignBridge is a **multi-user two-way video & chat communication platform** where **Deaf, hard-of-hearing, and non-speaking (mute) BISINDO signers** and hearing speakers (including English-speaking international peers) create distinct accounts, see who is online, call each other with live ringing, and converse smoothly in real time:
 
 1. **Deaf Signer → Hearing Speaker (Live Computer Vision + Gemini Language & Voice)**
    - The Deaf signer opens their camera and raises their hands—no button needed.
