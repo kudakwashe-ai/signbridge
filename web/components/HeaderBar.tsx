@@ -10,7 +10,6 @@ import {
   Video,
 } from "lucide-react";
 import type { AuthSession } from "./AuthGate";
-import { BrandLogo } from "./BrandLogo";
 import { CharacterPortrait } from "./HumanHandAvatar";
 
 interface HeaderBarProps {
@@ -46,8 +45,13 @@ export function HeaderBar({
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-3 sm:px-6">
-        {/* Brand Logo ONLY */}
-        <BrandLogo size="sm" />
+        {/* Clean Facebook-style Wordmark */}
+        <span
+          translate="no"
+          className="text-3xl font-extrabold tracking-[-0.05em] text-[#1877F2] select-none dark:text-[#3b93ff]"
+        >
+          signbridge
+        </span>
 
         {/* Right: Call People + Profile */}
         <div className="flex items-center gap-2.5">
