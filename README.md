@@ -21,7 +21,7 @@
 ### 3. Direct Chat Rooms (High-Contrast Light & Dark Mode)
 | Light Mode Direct Chat | Dark Mode Direct Chat |
 | :---: | :---: |
-| ![Direct Chat Light Mode](docs/screenshots/05-direct-chat-light.png) | ![Direct Chat Dark Mode](docs/screenshots/04-direct-chat-dark.png) |
+| ![Direct Chat Light Mode](docs/screenshots/05-direct-chat-light.jpg) | ![Direct Chat Dark Mode](docs/screenshots/04-direct-chat-dark.png) |
 
 ---
 
