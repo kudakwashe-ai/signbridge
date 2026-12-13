@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+
+# Environment variables (NEVER commit GEMINI_API_KEY)
+.env
+.env.local
+.env.*.local
+
+# Local SQLite database
+prisma/dev.db
+prisma/dev.db-journal
+
+# Logs & misc
+npm-debug.log*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

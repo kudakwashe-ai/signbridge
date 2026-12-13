@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-app: #f3f5f8;
+  --bg-surface: #ffffff;
+  --bg-subtle: #e8edf4;
+  --text-primary: #0b1220;
+  --text-secondary: #334155;
+  --border-strong: #94a3b8;
+  --border-subtle: #cbd5e1;
+  --accent-signer: #0057d9;
+  --accent-signer-hover: #0041a8;
+  --accent-speaker: #046c4e;
+  --accent-speaker-hover: #03543f;
+  --focus-ring: #0057d9;
+}
+
+.dark {
+  --bg-app: #070b12;
+  --bg-surface: #111827;
+  --bg-subtle: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --border-strong: #64748b;
+  --border-subtle: #334155;
+  --accent-signer: #38bdf8;
+  --accent-signer-hover: #7dd3fc;
+  --accent-speaker: #34d399;
+  --accent-speaker-hover: #6ee7b7;
+  --focus-ring: #facc15;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* High-contrast keyboard focus ring across light and dark modes */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

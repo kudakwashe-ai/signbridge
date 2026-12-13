@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  displayName  String
+  passwordHash String
+  role         String   // "deaf" | "hearing"
+  lastSeenAt   DateTime @default(now())
+  createdAt    DateTime @default(now())
+}
+
+model Room {
+  id           String        @id @default(cuid())
+  code         String        @unique
+  hostName     String
+  hostRole     String
+  callerId     String?
+  calleeId     String?
+  status       String        @default("open") // "open" | "ringing" | "active" | "declined" | "ended"
+  createdAt    DateTime      @default(now())
+  participants Participant[]
+  messages     Message[]
+
+  @@index([calleeId, status])
+}
+
+model Participant {
+  id       String   @id @default(cuid())
+  roomId   String
+  room     Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  userId   String?
+  name     String
+  role     String
+  isHost   Boolean  @default(false)
+  joinedAt DateTime @default(now())
+
+  @@index([roomId])
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  roomId     String
+  room       Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  senderName String
+  senderRole String
+  text       String
+  glosses    String   @default("[]")
+  unmatched  String   @default("[]")
+  createdAt  DateTime @default(now())
+
+  @@index([roomId, createdAt])
+}

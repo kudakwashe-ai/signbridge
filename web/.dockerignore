@@ -1,0 +1,10 @@
+# Never bake local secrets or build artifacts into the container image
+node_modules
+.next
+.env
+.env.local
+.env.*.local
+prisma/dev.db
+prisma/dev.db-journal
+.git
+*.log
